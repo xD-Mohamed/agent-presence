@@ -306,3 +306,124 @@ test("AntigravitySource falls back to brain transcripts when SQLite DB is absent
     source.close();
   }
 });
+
+test("Orchestrator mode reports the primary planner model instead of the execution model", (t) => {
+  const s = new AntigravityState();
+  s.accept({
+    type: "USER_INPUT",
+    status: "DONE",
+    created_at: "2026-12-20T20:00:00Z",
+  });
+  s.accept({
+    type: "PLANNER_RESPONSE",
+    status: "DONE",
+    created_at: "2026-12-20T20:00:05Z",
+    model: "gemini-4-neon-high",
+    tool_calls: [{ name: "exit_plan_mode", args: { plan: "SECRET" } }],
+  });
+  s.accept({
+    type: "PLANNER_RESPONSE",
+    status: "DONE",
+    created_at: "2026-12-20T20:00:10Z",
+    model: "gemini-helium-high",
+    tool_calls: [{ name: "edit_file", args: { Path: "SECRET" } }],
+  });
+  assert.deepEqual(s.effectiveModel(), {
+    model: "gemini-4-neon",
+    effort: "high",
+  });
+  assert.equal(s.model, "gemini-helium");
+  assert.equal(s.state, "editing");
+
+  // Switching primary planner model on a later turn updates the reported model.
+  s.accept({
+    type: "USER_INPUT",
+    status: "DONE",
+    created_at: "2026-12-20T20:01:00Z",
+  });
+  s.accept({
+    type: "PLANNER_RESPONSE",
+    status: "DONE",
+    created_at: "2026-12-20T20:01:04Z",
+    model: "gemini-4-carbon-high",
+    tool_calls: [{ name: "exit_plan_mode", args: { plan: "SECRET" } }],
+  });
+  s.accept({
+    type: "PLANNER_RESPONSE",
+    status: "DONE",
+    created_at: "2026-12-20T20:01:08Z",
+    model: "gemini-helium-high",
+    tool_calls: [{ name: "run_command", args: { CommandLine: "npm test" } }],
+  });
+  assert.deepEqual(s.effectiveModel(), {
+    model: "gemini-4-carbon",
+    effort: "high",
+  });
+
+  // Non-Orchestrator conversation keeps reporting the active model directly.
+  const direct = new AntigravityState();
+  direct.accept({
+    type: "USER_INPUT",
+    status: "DONE",
+    created_at: "2026-12-20T20:02:00Z",
+  });
+  direct.accept({
+    type: "PLANNER_RESPONSE",
+    status: "DONE",
+    created_at: "2026-12-20T20:02:02Z",
+    model: "gemini-helium-high",
+    tool_calls: [{ name: "read_file", args: { Path: "SECRET" } }],
+  });
+  assert.deepEqual(direct.effectiveModel(), {
+    model: "gemini-helium",
+    effort: "high",
+  });
+
+  // AntigravitySource honors plan_execute:true in annotations without leaking title.
+  const home = tempHome(t);
+  const now = Date.parse("2026-12-20T20:10:00Z");
+  createDb(home, [
+    {
+      id: "conv-orch",
+      modified: "2026-12-20 20:09:50+00:00",
+      workspaces: '["file:///d%3A/Work/Popcorn-TV"]',
+      status: "CASCADE_RUN_STATUS_RUNNING",
+    },
+  ]);
+  mkdirSync(join(home, "annotations"), { recursive: true });
+  writeFileSync(
+    join(home, "annotations", "conv-orch.pbtxt"),
+    'title:"SECRET_ANNOTATION_TITLE" last_user_view_time:{seconds:1797797707} plan_execute:true\n',
+  );
+  writeTranscript(home, "conv-orch", [
+    {
+      type: "USER_INPUT",
+      status: "DONE",
+      created_at: "2026-12-20T20:08:00Z",
+    },
+    {
+      type: "PLANNER_RESPONSE",
+      status: "DONE",
+      created_at: "2026-12-20T20:08:05Z",
+      model: "gemini-4-neon-high",
+      tool_calls: [{ name: "exit_plan_mode", args: { plan: "SECRET" } }],
+    },
+    {
+      type: "PLANNER_RESPONSE",
+      status: "DONE",
+      created_at: "2026-12-20T20:09:45Z",
+      model: "gemini-helium-high",
+      tool_calls: [{ name: "edit_file", args: { Path: "SECRET" } }],
+    },
+  ]);
+  const source = new AntigravitySource(home);
+  try {
+    const snap = source.snapshot(now, ["Desktop"]);
+    assert.equal(snap.model, "gemini-4-neon");
+    assert.equal(snap.effort, "high");
+    assert.equal(snap.state, "editing");
+    assert.doesNotMatch(JSON.stringify(snap), /SECRET/);
+  } finally {
+    source.close();
+  }
+});

@@ -192,8 +192,12 @@ export class Tail {
           "excluded",
           "model",
           "effort",
+          "plannerModel",
+          "plannerEffort",
+          "planExecute",
+          "inExecutionPhase",
         ])
-          this.state[key] = previous[key];
+          if (previous[key] !== undefined) this.state[key] = previous[key];
         this.remainder = Buffer.alloc(0);
         this.offset = stat.size - MAX_READ;
         const tail = Buffer.alloc(MAX_READ),

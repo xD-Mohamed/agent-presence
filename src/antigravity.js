@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { classify, projectName, toolState } from "./activity.js";
 import { Tail } from "./rollouts.js";
@@ -10,6 +10,16 @@ const STALE = 10 * 60_000;
 const COMPLETED_TTL = 60_000;
 const EFFORT_SUFFIX = /^(.*?)-(minimal|low|medium|high|xhigh|max|ultra)$/i;
 const META_TOOLS = new Set(["update_focus", "update_steps"]);
+
+function isPlanExecuteAnnotation(home, id) {
+  try {
+    // Check only the boolean mode flag; never parse or retain title or other fields.
+    const text = readFileSync(join(home, "annotations", `${id}.pbtxt`), "utf8");
+    return /\bplan_execute:\s*true\b/.test(text);
+  } catch {
+    return false;
+  }
+}
 
 export function parseTimestamp(value) {
   if (typeof value !== "string" || !value.trim()) return NaN;
@@ -125,6 +135,16 @@ export class AntigravityState {
   constructor() {
     this.active = false;
     this.state = "done";
+    this.planExecute = false;
+    this.inExecutionPhase = false;
+    this.plannerModel = undefined;
+    this.plannerEffort = undefined;
+  }
+  effectiveModel(planExecute = this.planExecute) {
+    if ((planExecute || this.planExecute) && this.plannerModel) {
+      return { model: this.plannerModel, effort: this.plannerEffort };
+    }
+    return { model: this.model, effort: this.effort };
   }
   accept(event) {
     if (!event || typeof event !== "object") return;
@@ -146,25 +166,43 @@ export class AntigravityState {
       this.state = "thinking";
       this.completedAt = undefined;
       this.effort = undefined;
+      this.inExecutionPhase = false;
     } else if (event.type === "PLANNER_RESPONSE") {
+      const toolCalls = Array.isArray(event.tool_calls) ? event.tool_calls : [];
+      const hasExitPlan = toolCalls.some(
+        (tc) => tc && typeof tc === "object" && tc.name === "exit_plan_mode",
+      );
+      const hasEnterPlan = toolCalls.some(
+        (tc) => tc && typeof tc === "object" && tc.name === "enter_plan_mode",
+      );
+      if (hasExitPlan || hasEnterPlan) this.planExecute = true;
       if (typeof event.model === "string") {
         const parsed = parseModelAndEffort(event.model);
         if (parsed.model) {
           if (parsed.model !== this.model) this.effort = undefined;
           this.model = parsed.model;
           this.effort = parsed.effort;
+          const matchesPlanner =
+            this.plannerModel && parsed.model === this.plannerModel;
+          if (hasExitPlan || !this.inExecutionPhase || matchesPlanner) {
+            this.plannerModel = parsed.model;
+            this.plannerEffort = parsed.effort;
+            if (matchesPlanner && !hasExitPlan) this.inExecutionPhase = false;
+          }
         }
       }
+      if (hasExitPlan) this.inExecutionPhase = true;
+      if (hasEnterPlan) this.inExecutionPhase = false;
       this.startedAt ??= time / 1000;
       if (event.status === "ERROR") {
         this.active = false;
         this.state = "failed";
         this.completedAt = time / 1000;
-      } else if (Array.isArray(event.tool_calls) && event.tool_calls.length) {
-        const nonMeta = event.tool_calls.filter(
+      } else if (toolCalls.length) {
+        const nonMeta = toolCalls.filter(
           (tc) => tc && typeof tc === "object" && !META_TOOLS.has(tc.name),
         );
-        const pool = nonMeta.length ? nonMeta : event.tool_calls;
+        const pool = nonMeta.length ? nonMeta : toolCalls;
         const selected = pool.at(-1);
         this.active = true;
         this.state = antigravityToolActivity(selected);
@@ -190,7 +228,12 @@ export class AntigravityState {
     }
     this.updatedAt = time;
   }
-  snapshot(now, modified, id, { hideProject = false, hideModel = false } = {}) {
+  snapshot(
+    now,
+    modified,
+    id,
+    { hideProject = false, hideModel = false, planExecute = false } = {},
+  ) {
     if (
       !id ||
       !this.updatedAt ||
@@ -203,13 +246,14 @@ export class AntigravityState {
       (!this.completedAt || now - this.completedAt * 1000 > COMPLETED_TTL)
     )
       return null;
+    const { model, effort } = this.effectiveModel(planExecute);
     return {
       provider: "antigravity",
       state: this.state,
       active: this.active,
       surface: "Desktop",
-      model: hideModel ? null : this.model,
-      effort: hideModel ? null : this.effort,
+      model: hideModel ? null : model,
+      effort: hideModel ? null : effort,
       project: projectName(null, hideProject),
       startedAt: this.startedAt,
       localCwd: null,
@@ -318,7 +362,12 @@ export class AntigravitySource {
     for (const id of this.fallbackDirs) {
       const { state, mtimeMs } = this.readTail(id);
       if (!state) continue;
-      const snap = state.snapshot(now, mtimeMs, id, this.options);
+      const planExecute =
+        isPlanExecuteAnnotation(this.home, id) || Boolean(state.planExecute);
+      const snap = state.snapshot(now, mtimeMs, id, {
+        ...this.options,
+        planExecute,
+      });
       if (snap) candidates.push({ ...snap, surface });
     }
     return this.selection.select(candidates);
@@ -378,13 +427,19 @@ export class AntigravitySource {
         ? userInputMs / 1000
         : tailState?.startedAt;
       const hasProject = !!projectName(cwd);
+      const planExecute =
+        isPlanExecuteAnnotation(this.home, row.conversation_id) ||
+        Boolean(tailState?.planExecute);
+      const { model, effort } = tailState
+        ? tailState.effectiveModel(planExecute)
+        : { model: undefined, effort: undefined };
       candidates.push({
         provider: "antigravity",
         state,
         active,
         surface,
-        model: this.options.hideModel ? null : tailState?.model,
-        effort: this.options.hideModel ? null : tailState?.effort,
+        model: this.options.hideModel ? null : model,
+        effort: this.options.hideModel ? null : effort,
         project: projectName(cwd, this.options.hideProject),
         startedAt,
         localCwd: cwd,
