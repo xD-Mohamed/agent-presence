@@ -1,0 +1,86 @@
+{
+  "repository": "https://github.com/Arnav8452/atom",
+  "commit": "c7cec4082f8a5d168f2ed60ecb4cbe38f6fc1ac4",
+  "path": "assets/v2",
+  "license": "MIT",
+  "animations": 19,
+  "sourceFrames": 696,
+  "files": {
+    "angry": {
+      "jsonSha256": "2bb8ea7521ada68a604e597514b08ce1152ad66de9cba2d7a03baa0ee59e2501",
+      "webpSha256": "1cb38e6cc06d1465091e98a0b3bbd4e7736f5f1d66a58c7335395dd128ede5b2"
+    },
+    "asking": {
+      "jsonSha256": "8a439c5bed496d1bc9047b6ff29e0f25e4a7fff2800e0059562b3d8ff5fa3b83",
+      "webpSha256": "9fbec01c8b8d14cd7ee9aef6dbceaa2db9531349bd8da61ca48fbcb25bb6662e"
+    },
+    "canceled": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "ddd5df8818bec6494246b4bb9a0edf07adf9df7394a2944a6d158429a240adb4"
+    },
+    "closed": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "9e1b6f3204627fc41aa048f6d91016e671048b1840c0ac21664b36128d36a886"
+    },
+    "dance": {
+      "jsonSha256": "c514e20cd673e3f627f0f4e1399b56d94ef3288185788543c8cb3cc9ab2531b8",
+      "webpSha256": "4a63cb735801adc308ddc0573268a75c7252615f2ae5fc5db320fa9afbf91503"
+    },
+    "delegating": {
+      "jsonSha256": "9347473ab249e93da2adc098b620e85134124fb51c310e0225feb4b7030c1aeb",
+      "webpSha256": "32f71d0a66136c354caebaa04a7e8ed578a247190c3e133536455d2e41842d6f"
+    },
+    "done": {
+      "jsonSha256": "3f0cf78766cb7dcb10a7da41fc9a170a273e56263ce9ea601d84f130b5a05027",
+      "webpSha256": "3bbb02a8876d043ec2eecfd4e95d99a86fe0463550f5e1366865e6d20efc301d"
+    },
+    "error": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "957366f1163cddf3fe48b35380815400c8dbf1a9c4be40cca2bdb046d5260d33"
+    },
+    "exploring": {
+      "jsonSha256": "9347473ab249e93da2adc098b620e85134124fb51c310e0225feb4b7030c1aeb",
+      "webpSha256": "2118ebfcd0a7f0a070845312ab8697729bd975277c94af1abe8d22d73f79346b"
+    },
+    "happy": {
+      "jsonSha256": "3f0cf78766cb7dcb10a7da41fc9a170a273e56263ce9ea601d84f130b5a05027",
+      "webpSha256": "8c3aa7c29d3a5a378980830ba43efba7833d1f0301bc6246b14f1d8d64ace817"
+    },
+    "idle": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "9e427e7df95bd9a6904f209f2e0d7bbc6d7d0cd8f965a21d2f5e8020c76659d8"
+    },
+    "listening": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "8af1e7551db3a0c595c9344c1685dd92dfe07c8ac50e91497702be27a33b004f"
+    },
+    "running": {
+      "jsonSha256": "9347473ab249e93da2adc098b620e85134124fb51c310e0225feb4b7030c1aeb",
+      "webpSha256": "e920fd04330ce8481919950c5310ce7a9c276a2499af24c9e4715f8c49564822"
+    },
+    "sad": {
+      "jsonSha256": "2bb8ea7521ada68a604e597514b08ce1152ad66de9cba2d7a03baa0ee59e2501",
+      "webpSha256": "7e11e8ca4544eae5ba579a65da162995f30dad04a259f8889f3bc99367a59251"
+    },
+    "thinking": {
+      "jsonSha256": "dcfa745cae57ab22fb2aabaf0a32be16d7773d6ba5b05e6c63254e41d8d6478b",
+      "webpSha256": "8c9db5e075286fb40f749a02f3425bbec5c2f5696eec17f38404be750b62d1de"
+    },
+    "tired": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "761fd96ab03b50377c8cdc76b8d2da80c9793ecd216af60d6fabccaa5fd96c5b"
+    },
+    "typing": {
+      "jsonSha256": "1ae096e3689bf57c94cfa445e6ec835582196f2e1ea6eed9f9a1c6e7dd772d5f",
+      "webpSha256": "25a5472d1e39750743639a84408ebb27f6e1b92dd5f74165675cd5ac2a6ef5b3"
+    },
+    "watching": {
+      "jsonSha256": "ed5a9c4a02d839c36b1c9a62349f351d76de2f419cc01f6d215a06bbfb339c99",
+      "webpSha256": "9fb17072b574a6b094119d1f6e037ec09a0a4fe5df7b4a0bac6808940267b1b4"
+    },
+    "working": {
+      "jsonSha256": "9347473ab249e93da2adc098b620e85134124fb51c310e0225feb4b7030c1aeb",
+      "webpSha256": "f37860f9b14fd813abf54b7a1dabdc6f239543c945eb15ffd817ad6fb919e7f8"
+    }
+  }
+}

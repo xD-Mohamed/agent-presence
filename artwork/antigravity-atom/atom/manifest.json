@@ -1,0 +1,137 @@
+{
+  "repository": "https://github.com/Arnav8452/atom",
+  "commit": "c7cec4082f8a5d168f2ed60ecb4cbe38f6fc1ac4",
+  "path": "assets/v2",
+  "license": "MIT",
+  "animations": 19,
+  "sourceFrames": 696,
+  "canvas": 256,
+  "crop": {
+    "x": 24,
+    "y": 6,
+    "width": 107,
+    "height": 114
+  },
+  "scaled": {
+    "width": 229,
+    "height": 244,
+    "left": 13,
+    "top": 6
+  },
+  "clips": {
+    "angry": {
+      "frames": 42,
+      "durationMs": 4200,
+      "bytes": 105666,
+      "sha256": "01d4e2352d29bb71a8c661a8574a9c6b0c1d062b6393baef99dabba4dde6235e"
+    },
+    "asking": {
+      "frames": 36,
+      "durationMs": 3600,
+      "bytes": 99765,
+      "sha256": "fda3a1d2e63dbaac5f06605d60784eb481e22fa0d4f95761f1a3e94bd646dde4"
+    },
+    "canceled": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 71422,
+      "sha256": "c4601603fd2567c2a58aaa69dc20be6f1fe91fa3d2246496f72fb44c516af16a"
+    },
+    "closed": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 52609,
+      "sha256": "2b387f5127c25fda3f1a635d9ed40752b58af001a4280fede764ff4b41656a43"
+    },
+    "dance": {
+      "frames": 40,
+      "durationMs": 2600,
+      "bytes": 99089,
+      "sha256": "394447ad73362289a87613f270a1bcdb2dc4d788511e0b4668b899f22c14a3d5"
+    },
+    "delegating": {
+      "frames": 40,
+      "durationMs": 4000,
+      "bytes": 115160,
+      "sha256": "814e9995d6250e6d011fed6d43b91b6a017cf23b09ea2b3e69103bc01c1ed419"
+    },
+    "done": {
+      "frames": 36,
+      "durationMs": 3600,
+      "bytes": 87265,
+      "sha256": "593968460f22f77124d1c740f66614848e63ed59dc8fee37ee4e7ff48deae271"
+    },
+    "error": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 76131,
+      "sha256": "7172a9aa6dc19d86a273661a88bad6cc3a719db507943138bf6e0eaa01ab1fe0"
+    },
+    "exploring": {
+      "frames": 40,
+      "durationMs": 4000,
+      "bytes": 114109,
+      "sha256": "20ef55a4ed4abfc03659f28cfd9be841d225a9f0b11fcbe0500208fc2b279b57"
+    },
+    "happy": {
+      "frames": 36,
+      "durationMs": 3600,
+      "bytes": 90317,
+      "sha256": "7d275208e41401d08e73c121389cbbc8d08ce20bb50447228f4ab4f6caef3ecc"
+    },
+    "idle": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 78644,
+      "sha256": "6711e11cb39f14823f8851bda547f7cb036f087e0c0beb7caa7b7b28c1eca5fd"
+    },
+    "listening": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 85522,
+      "sha256": "79b92e092ae35962f427b1a6be3249749882466f250863a5e29d6421b6824701"
+    },
+    "running": {
+      "frames": 40,
+      "durationMs": 4000,
+      "bytes": 117596,
+      "sha256": "35cdef1ea0798c11a3b027e27c6bee4b95fef2bea563ae57e2556b69a97497ec"
+    },
+    "sad": {
+      "frames": 42,
+      "durationMs": 4200,
+      "bytes": 99597,
+      "sha256": "58011c4cd83feaf0ae3535400b1db0295dc953fb2ef2beb36926988467ddfdf0"
+    },
+    "thinking": {
+      "frames": 44,
+      "durationMs": 4400,
+      "bytes": 108579,
+      "sha256": "c83dd7760e4106396cfbd06b7f26f02e0e6052e6d5a2e4f3334ad458282a7f5f"
+    },
+    "tired": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 24601,
+      "sha256": "a937137aa6228b5c9fbfe90e62c1a5ed2c01b25a94d9d051fd1a1216d89266da"
+    },
+    "typing": {
+      "frames": 50,
+      "durationMs": 5000,
+      "bytes": 97918,
+      "sha256": "9b20c3c1ce12380b9bc5940db9b810e82f2837ebf744eb15df9d254b849ba53f"
+    },
+    "watching": {
+      "frames": 30,
+      "durationMs": 3000,
+      "bytes": 69934,
+      "sha256": "c2e0470bcd65a82064ffa0e6457ec729498d0065b7f6884d8c82bceafee4d8de"
+    },
+    "working": {
+      "frames": 40,
+      "durationMs": 4000,
+      "bytes": 108772,
+      "sha256": "32c30d4b8a179506aa9432740ffc4d569f6ab86fce192c241b8d16cf956cfd1f"
+    }
+  }
+}
