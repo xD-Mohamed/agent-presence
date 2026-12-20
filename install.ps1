@@ -173,7 +173,7 @@ function Invoke-AgentBootstrap {
     Write-Host 'Installing the background runtime and per-user login startup...'
     & $node --disable-warning=ExperimentalWarning (Join-Path $package 'src/cli.js') install @Options
     if ($LASTEXITCODE -ne 0) { throw 'Installation did not complete. If Windows blocked the login task or writes, run this installer in a normal PowerShell terminal with your own user account and review the diagnostic above.' }
-    Write-Host 'Agent Presence is installed. Use Codex or Claude Code with Discord desktop open.'
+    Write-Host 'Agent Presence is installed. Use Codex, Claude Code or Antigravity with Discord desktop open.'
     Write-Host ('Offline control: & ''' + $node.Replace("'","''") + ''' ''' + (Join-Path $installed 'src/cli.js').Replace("'","''") + ''' stop')
     Write-Host 'Replace stop with start or uninstall as needed. A private Node runtime, if downloaded, is retained for reinstalls.'
   } finally {

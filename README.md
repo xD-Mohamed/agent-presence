@@ -2,10 +2,11 @@
 
 <img src="artwork/natural/null-signal/review.gif" width="128" alt="Codex companion">
 <img src="artwork/claude-native/clawd/thinking.gif" width="128" alt="Clawd thinking">
+<img src="artwork/antigravity-atom/atom/thinking.gif" width="128" alt="Atom V2 thinking">
 
 # Agent Presence
 
-**Codex and Claude Code, live on Discord.**
+**Codex, Claude Code and Antigravity, live on Discord.**
 
 Animated companions · Live activity · Model · Project & Git changes
 
@@ -18,12 +19,13 @@ Animated companions · Live activity · Model · Project & Git changes
 
 </div>
 
-Formerly **Codex Discord RPC**. One background helper follows both assistants.
+Formerly **Codex Discord RPC**. One background helper follows all three assistants.
 
-| Assistant       | Desktop | CLI | VS Code | Companion               |
-| --------------- | :-----: | :-: | :-----: | ----------------------- |
-| **Codex**       |    ✓    |  ✓  |    ✓    | Your selected Codex pet |
-| **Claude Code** |    ✓    |  ✓  |    ✓    | Orange **Clawd**        |
+| Assistant       | Desktop | CLI | VS Code | Companion                  |
+| --------------- | :-----: | :-: | :-----: | -------------------------- |
+| **Codex**       |    ✓    |  ✓  |    ✓    | Your selected Codex pet    |
+| **Claude Code** |    ✓    |  ✓  |    ✓    | Orange **Clawd**           |
+| **Antigravity** |    ✓    |  ✓  |    —    | Rainbow-beanie **Atom V2** |
 
 Local sessions only. See [compatibility](#compatibility) for process and transcript limitations.
 
@@ -53,7 +55,7 @@ Starts in the background now and automatically at login. No Application ID, acco
 
 **Windows PowerShell:** use **`npx.cmd`** instead of `npx` in npm-based examples. This avoids the blocked `npx.ps1` script. The direct HTTPS archive URL also avoids Git/SSH.
 
-> **بالعربي:** على Windows شغّل أمر PowerShell الأول من نافذة عادية. مش لازم Administrator ولا تثبيت Node أو Git يدويًا. الأداة هتعرض نشاط Codex وClaude Code وتبدّل الشخصية تلقائيًا.
+> **بالعربي:** على Windows شغّل أمر PowerShell الأول من نافذة عادية. مش لازم Administrator ولا تثبيت Node أو Git يدويًا. الأداة هتعرض نشاط Codex وClaude Code وAntigravity وتبدّل الشخصية تلقائيًا.
 
 This is distributed through GitHub; `npx agent-presence` is not available until an npm registry release is published. The old GitHub repository URL redirects here and the `codex-discord-rpc` executable alias is retained.
 
@@ -80,6 +82,15 @@ Project: My App  |  +400 −50
 ⏱ Elapsed time
 ```
 
+**Working with Antigravity**
+
+```text
+Antigravity
+Editing code · Gemini 4 Neon · High
+Project: My App  |  +120 −18
+⏱ Elapsed time
+```
+
 **Working with Codex**
 
 ```text
@@ -89,9 +100,9 @@ Project: My App  |  Git clean
 ⏱ Elapsed time
 ```
 
-- **Identity:** Claude Code with orange Clawd, or ChatGPT Codex with the selected Codex companion.
+- **Identity:** Antigravity with **Atom V2**, Claude Code with orange Clawd, or ChatGPT Codex with the selected Codex companion.
 - **Activity:** thinking, planning, editing, reading, searching, testing, running commands, waiting, idle, ready or needs attention, as available in local session records.
-- **Model:** the model from the session. Reasoning effort is shown when recorded by either assistant. Claude uses its per-response `effort` metadata (`low`, `medium`, `high`, `xhigh`, `max`); it is omitted until observed, rather than guessed from model defaults or settings. `--hide-model` hides both model and effort.
+- **Model:** the model from the session. Reasoning effort is shown when recorded by the assistant. Claude uses its per-response `effort` metadata (`low`, `medium`, `high`, `xhigh`, `max`); Antigravity parses explicit effort suffixes such as `gemini-4-neon-high` into `Gemini 4 Neon · High`. `--hide-model` hides both model and effort.
 - **Project:** only the folder basename; generated Codex projectless folder names are hidden.
 - **Git:** staged + unstaged tracked changes against HEAD, refreshed at most every 10 seconds. Untracked and binary files are excluded. After committing, the card shows `Git clean`.
 
@@ -127,6 +138,30 @@ Multiple clips for the same activity alternate every 30 seconds. The selected pr
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | <img src="artwork/claude-native/clawd/thinking.gif" width="96" alt="Thinking"> | <img src="artwork/claude-native/clawd/laptop.gif" width="96" alt="Working"> | <img src="artwork/claude-native/clawd/waving.gif" width="96" alt="Waiting"> | <img src="artwork/claude-native/clawd/confetti.gif" width="96" alt="Finished"> |
 
+### Antigravity — Atom V2
+
+Antigravity uses **Atom V2** with **19 complete animated sequences (696 frames)** under the MIT license from [Arnav8452/atom](https://github.com/Arnav8452/atom/tree/c7cec4082f8a5d168f2ed60ecb4cbe38f6fc1ac4/assets/v2), rendered with nearest-neighbor scaling onto crisp `256×256` transparent GIFs and paired with the transparent color Antigravity service badge.
+
+<img src="artwork/antigravity-atom/gallery.gif" width="480" alt="Animated Atom V2 thinking, typing, exploring, delegating, dancing and done">
+
+| Activity            | Atom V2 animations                     |
+| ------------------- | -------------------------------------- |
+| Thinking / planning | Thinking, watching                     |
+| Editing / working   | Typing (laptop), working               |
+| Reading / searching | Watching, exploring                    |
+| Testing / running   | Running, working                       |
+| Organizing context  | Delegating (mini-Atoms), thinking      |
+| Creating artwork    | Working, happy                         |
+| Waiting / ready     | Asking, listening / done, happy, dance |
+| Needs attention     | Error, angry, sad, canceled            |
+| Idle                | Idle, watching, listening, tired       |
+
+[Browse all 19 Atom GIFs](artwork/antigravity-atom/atom) · [Source and frame manifest](artwork/antigravity-atom/atom/manifest.json)
+
+| Thinking                                                                         | Working                                                                       | Waiting                                                                       | Finished                                                                     |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| <img src="artwork/antigravity-atom/atom/thinking.gif" width="96" alt="Thinking"> | <img src="artwork/antigravity-atom/atom/typing.gif" width="96" alt="Working"> | <img src="artwork/antigravity-atom/atom/asking.gif" width="96" alt="Waiting"> | <img src="artwork/antigravity-atom/atom/done.gif" width="96" alt="Finished"> |
+
 Codex companions keep their own look:
 
 <img src="artwork/natural/null-signal/review.gif" width="96" alt="Codex companion thinking"> <img src="artwork/natural/null-signal/running.gif" width="96" alt="Codex companion working"> <img src="artwork/natural/null-signal/waiting.gif" width="96" alt="Codex companion waiting"> <img src="artwork/natural/null-signal/waving.gif" width="96" alt="Codex companion ready">
@@ -137,7 +172,7 @@ Codex retains the original application frames and native timing. Supported Codex
 npx --yes https://codeload.github.com/xD-Mohamed/agent-presence/tar.gz/main install --pet null-signal
 ```
 
-`--pet` overrides only Codex; Claude always uses Clawd. `--artwork-base URL` accepts a public HTTPS directory containing `<codex-pet>/<animation>.gif` and `clawd/<animation>.gif`. `--no-image` hides all artwork.
+`--pet` overrides only Codex; Claude always uses Clawd and Antigravity always uses Atom V2. `--artwork-base URL` accepts a public HTTPS directory containing `<codex-pet>/<animation>.gif`, `clawd/<animation>.gif` and `atom/<animation>.gif`. `--no-image` hides all artwork.
 
 ## Commands
 
@@ -152,7 +187,7 @@ With Node/npm installed, use the `npx --yes https://codeload.github.com/xD-Moham
 | `--dry-run --once` | Preview only the public payload without Discord     |
 | `--help`           | Show options                                        |
 
-Options: `--hide-project`, `--hide-model`, `--hide-diff`, `--no-image`, `--pet NAME`, `--codex-home PATH`, `--claude-home PATH`, `--artwork-base URL`.
+Options: `--hide-project`, `--hide-model`, `--hide-diff`, `--no-image`, `--pet NAME`, `--codex-home PATH`, `--claude-home PATH`, `--antigravity-home PATH`, `--artwork-base URL`.
 
 ```sh
 npx --yes https://codeload.github.com/xD-Mohamed/agent-presence/tar.gz/main install --hide-project --hide-diff
@@ -183,8 +218,10 @@ Reinstalling without flags preserves saved options. Explicit homes and `CODEX_HO
 | Claude Code Desktop | Parent JSONL records marked `claude-desktop`                                  |
 | Claude Code CLI     | Parent JSONL records marked `cli`, including older records without entrypoint |
 | Claude Code VS Code | Parent JSONL records marked `claude-vscode` or `vscode`                       |
+| Antigravity Desktop | Read-only `conversation_summaries.db` + `brain/*/transcript.jsonl`            |
+| Antigravity CLI     | `brain/*/transcript.jsonl` fallback when the desktop DB is unavailable        |
 
-Codex uses `~/.codex`, `CODEX_HOME` or `--codex-home`. Claude uses `~/.claude/projects/*/*.jsonl`, `CLAUDE_CONFIG_DIR` or `--claude-home`. See [Claude's data-directory documentation](https://code.claude.com/docs/en/claude-directory). Subagents, SDK sessions and unknown Claude entrypoints are excluded. Internal schemas can change; unsupported records are omitted. Disabled transcript persistence prevents task detection.
+Codex uses `~/.codex`, `CODEX_HOME` or `--codex-home`. Claude uses `~/.claude/projects/*/*.jsonl`, `CLAUDE_CONFIG_DIR` or `--claude-home`. Antigravity uses `~/.gemini/antigravity`, `ANTIGRAVITY_HOME` or `--antigravity-home`. See [Claude's data-directory documentation](https://code.claude.com/docs/en/claude-directory). Subagents, SDK sessions and unknown Claude entrypoints are excluded. Internal schemas can change; unsupported records are omitted. Disabled transcript persistence prevents task detection.
 
 Older npm-based Claude runs under Node: fresh transcript activity works, but a generic Node process cannot confirm persistent CLI Idle or immediate closure. Native CLI installations support process-based liveness. Remote/SSH, cloud and WSL-hosted sessions require data and processes accessible in the same environment as Discord; automatic remote bridging is not implemented.
 
@@ -222,6 +259,9 @@ npm run check
 node scripts/build-artwork.js /path/to/v2-sprites artwork/natural
 node scripts/build-clawd.js
 node scripts/preview-clawd.js
+node scripts/build-atom.js <atom-v2-source-dir>
+node scripts/preview-atom.js
+node scripts/build-antigravity-badge.js
 npm pack --dry-run
 ```
 

@@ -1,7 +1,7 @@
 {
   "name": "agent-presence",
-  "version": "0.5.1",
-  "description": "Discord Rich Presence for Codex and Claude Code, with animated companions and private-by-default activity.",
+  "version": "0.6.0",
+  "description": "Discord Rich Presence for Codex, Claude Code and Antigravity, with animated companions and private-by-default activity.",
   "type": "module",
   "bin": {
     "agent-presence": "src/cli.js",
@@ -35,7 +35,10 @@
     "pets",
     "claude",
     "claude-code",
-    "clawd"
+    "clawd",
+    "antigravity",
+    "gemini",
+    "atom"
   ],
   "devDependencies": {
     "prettier": "^3.9.10",

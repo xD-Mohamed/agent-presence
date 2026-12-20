@@ -27,6 +27,7 @@ const { values, positionals } = parseArgs({
     pet: { type: "string" },
     "codex-home": { type: "string" },
     "claude-home": { type: "string" },
+    "antigravity-home": { type: "string" },
     "artwork-base": { type: "string" },
     "no-image": { type: "boolean" },
   },
@@ -42,7 +43,7 @@ if (
   );
 if (values.help) {
   console.log(
-    `Agent Presence\n\nUsage: ${packageCommand} [command] [options]\n\n  install            Install/update background runtime and login startup\n  start              Start the installed runtime\n  stop               Stop the running instance\n  uninstall          Remove startup and installed runtime\n  (no command)       Run in this terminal until Ctrl+C\n\n  --dry-run --once   Preview ONLY the public activity, without Discord\n  --hide-project     Hide the project name\n  --hide-model       Hide model and reasoning effort\n  --hide-diff        Hide Git addition/deletion counts\n  --pet NAME         Override the Codex companion (Claude uses Clawd)\n  --codex-home PATH  Custom Codex data directory\n  --claude-home PATH Custom Claude Code data directory\n  --artwork-base URL Public HTTPS directory for your own artwork\n  --no-image         Text-only activity\n\nRequires Node 22.18+ and Discord desktop. No account token or API key.`,
+    `Agent Presence\n\nUsage: ${packageCommand} [command] [options]\n\n  install            Install/update background runtime and login startup\n  start              Start the installed runtime\n  stop               Stop the running instance\n  uninstall          Remove startup and installed runtime\n  (no command)       Run in this terminal until Ctrl+C\n\n  --dry-run --once   Preview ONLY the public activity, without Discord\n  --hide-project     Hide the project name\n  --hide-model       Hide model and reasoning effort\n  --hide-diff        Hide Git addition/deletion counts\n  --pet NAME         Override the Codex companion (Claude uses Clawd; Antigravity uses Atom)\n  --codex-home PATH  Custom Codex data directory\n  --claude-home PATH Custom Claude Code data directory\n  --antigravity-home PATH  Custom Antigravity data directory\n  --artwork-base URL Public HTTPS directory for your own artwork\n  --no-image         Text-only activity\n\nRequires Node 22.18+ and Discord desktop. No account token or API key.`,
   );
   process.exit(0);
 }
@@ -71,6 +72,7 @@ if (command) {
         "pet",
         "codex-home",
         "claude-home",
+        "antigravity-home",
         "artwork-base",
       ])
         if (values[key]) {
@@ -99,6 +101,7 @@ if (command) {
 const home =
   values["codex-home"] || process.env.CODEX_HOME || join(homedir(), ".codex");
 const { CodexSource, activePet } = await import("./source.js");
+const { AntigravitySource } = await import("./antigravity.js");
 const source = new CodexSource(home, {
   hideProject: values["hide-project"],
   hideModel: values["hide-model"],
@@ -112,11 +115,22 @@ const claudeSource = new ClaudeSource(
     hideModel: values["hide-model"],
   },
 );
+const antigravitySource = new AntigravitySource(
+  values["antigravity-home"] ||
+    process.env.ANTIGRAVITY_HOME ||
+    join(homedir(), ".gemini", "antigravity"),
+  {
+    hideProject: values["hide-project"],
+    hideModel: values["hide-model"],
+  },
+);
 const git = new GitDiff();
 const processProbe = new ProcessProbe();
 const idlePresence = new IdlePresence();
 const claudeProbe = new ProcessProbe({ provider: "claude" });
 const claudeIdle = new IdlePresence();
+const antigravityProbe = new ProcessProbe({ provider: "antigravity" });
+const antigravityIdle = new IdlePresence();
 const selection = new PresenceSelection();
 const pets = new PetSelection(join(installPaths().root, "state", "pet.json"));
 let instance;
@@ -163,10 +177,12 @@ while (!stopped) {
     continue;
   }
   try {
-    const [openSurfaces, claudeSurfaces] = await Promise.all([
-      processProbe.read(),
-      claudeProbe.read(),
-    ]);
+    const [openSurfaces, claudeSurfaces, antigravitySurfaces] =
+      await Promise.all([
+        processProbe.read(),
+        claudeProbe.read(),
+        antigravityProbe.read(),
+      ]);
     const now = Date.now();
     const codex = idlePresence.update(
       source.snapshot(now, openSurfaces),
@@ -178,9 +194,15 @@ while (!stopped) {
       claudeSurfaces,
       now,
     );
+    const antigravity = antigravityIdle.update(
+      antigravitySource.snapshot(now, antigravitySurfaces),
+      antigravitySurfaces,
+      now,
+    );
     const snapshot = selection.select([
       codex && { ...codex, provider: "codex" },
       claude && { ...claude, provider: "claude" },
+      antigravity && { ...antigravity, provider: "antigravity" },
     ]);
     if (snapshot && !values["hide-diff"])
       snapshot.diff = await git.read(snapshot.localCwd);
@@ -242,3 +264,4 @@ while (!stopped) {
 await stop();
 source.close();
 claudeSource.close();
+antigravitySource.close();

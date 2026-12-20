@@ -1,5 +1,5 @@
 import path from "node:path";
-import { CHATGPT_LOGO, CLAUDE_LOGO } from "./config.js";
+import { ANTIGRAVITY_LOGO, CHATGPT_LOGO, CLAUDE_LOGO } from "./config.js";
 
 export const LABELS = Object.freeze({
   idle: "Idle",
@@ -39,6 +39,12 @@ export function projectName(cwd, hidden = false) {
   if (hidden || !cwd) return null;
   // Generated projectless chat folder names can contain the user's prompt.
   if (/[\\/]Documents[\\/]Codex[\\/]\d{4}-\d{2}-\d{2}[\\/]/i.test(cwd))
+    return null;
+  if (
+    /[\\/]\.gemini[\\/]antigravity[\\/](brain|scratch|worktrees)(?:[\\/]|$)/i.test(
+      cwd,
+    )
+  )
     return null;
   const name = (cwd.includes("\\") ? path.win32 : path.posix).basename(
     cwd.replace(/[\\/]+$/, ""),
@@ -96,18 +102,29 @@ export function toolState(name) {
 export function modelLabel(model, effort) {
   if (typeof model !== "string" || !/^[a-zA-Z0-9._-]{1,64}$/.test(model))
     return null;
-  const name = model
-    .replace(
-      /^claude-(opus|sonnet|haiku)-(\d+)-(\d+)(?:-\d{8})?$/i,
-      (_, family, major, minor) =>
-        `Claude ${family[0].toUpperCase()}${family.slice(1)} ${major}.${minor}`,
-    )
-    .replace(/^claude-/i, "Claude ")
-    .replace(/^gpt-/i, "GPT-")
-    .replace(
-      /-(astra|sol|luna|terra|codex|mini|max|nano|latest)\b/gi,
-      (_, s) => ` ${s[0].toUpperCase()}${s.slice(1).toLowerCase()}`,
-    );
+  const name = /^gemini-/i.test(model)
+    ? `Gemini ${model
+        .slice("gemini-".length)
+        .split("-")
+        .filter(Boolean)
+        .map((part) =>
+          /^[a-z]/i.test(part)
+            ? `${part[0].toUpperCase()}${part.slice(1).toLowerCase()}`
+            : part,
+        )
+        .join(" ")}`
+    : model
+        .replace(
+          /^claude-(opus|sonnet|haiku)-(\d+)-(\d+)(?:-\d{8})?$/i,
+          (_, family, major, minor) =>
+            `Claude ${family[0].toUpperCase()}${family.slice(1)} ${major}.${minor}`,
+        )
+        .replace(/^claude-/i, "Claude ")
+        .replace(/^gpt-/i, "GPT-")
+        .replace(
+          /-(astra|sol|luna|terra|codex|mini|max|nano|latest)\b/gi,
+          (_, s) => ` ${s[0].toUpperCase()}${s.slice(1).toLowerCase()}`,
+        );
   const allowed = [
     "none",
     "minimal",
@@ -124,8 +141,26 @@ export function modelLabel(model, effort) {
 export function activity(snapshot, imageUrl) {
   if (!snapshot) return null;
   const label = modelLabel(snapshot.model, snapshot.effort);
+  const appName =
+    snapshot.provider === "claude"
+      ? "Claude Code"
+      : snapshot.provider === "antigravity"
+        ? "Antigravity"
+        : "ChatGPT Codex";
+  const surfacePrefix =
+    snapshot.provider === "claude"
+      ? "Claude Code"
+      : snapshot.provider === "antigravity"
+        ? "Antigravity"
+        : "Codex";
+  const companionName =
+    snapshot.provider === "claude"
+      ? "Clawd companion"
+      : snapshot.provider === "antigravity"
+        ? "Atom companion"
+        : "Codex companion";
   const out = {
-    name: snapshot.provider === "claude" ? "Claude Code" : "ChatGPT Codex",
+    name: appName,
     type: 0,
     details: [LABELS[snapshot.state] || LABELS.working, label]
       .filter(Boolean)
@@ -159,15 +194,21 @@ export function activity(snapshot, imageUrl) {
     out.assets = {
       large_image: u.href,
       large_text: ["Desktop", "VS Code", "CLI"].includes(snapshot.surface)
-        ? `${snapshot.provider === "claude" ? "Claude Code" : "Codex"} ${snapshot.surface}`
-        : snapshot.provider === "claude"
-          ? "Clawd companion"
-          : "Codex companion",
+        ? `${surfacePrefix} ${snapshot.surface}`
+        : companionName,
     };
     out.assets.small_image =
-      snapshot.provider === "claude" ? CLAUDE_LOGO : CHATGPT_LOGO;
+      snapshot.provider === "claude"
+        ? CLAUDE_LOGO
+        : snapshot.provider === "antigravity"
+          ? ANTIGRAVITY_LOGO
+          : CHATGPT_LOGO;
     out.assets.small_text =
-      snapshot.provider === "claude" ? "Claude" : "ChatGPT";
+      snapshot.provider === "claude"
+        ? "Claude"
+        : snapshot.provider === "antigravity"
+          ? "Antigravity"
+          : "ChatGPT";
   }
   return out;
 }

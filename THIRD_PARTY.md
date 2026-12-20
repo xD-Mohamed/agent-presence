@@ -17,3 +17,11 @@ The upstream [NOTICE](artwork/claude-native/source/NOTICE) explicitly excludes t
 The old `artwork/claude/clawd` files remain a historical community pixel-art rendition from version 0.4.0, not the current native sequence library. Neither the old rendition nor Anthropic's character/trademarks is relicensed as project-owned art. This integration is not affiliated with or endorsed by Anthropic.
 
 The small Claude badge uses the Claude symbol from [svgl](https://github.com/pheralb/svgl/blob/c0ec7ab121354ac1096b17b3aebbb293c8ce5600/static/library/claude-ai-icon.svg), preserving its terracotta color and adding transparent padding. The source library notice is retained at `artwork/branding/SVGL-LICENSE`; the Claude name and mark remain Anthropic trademarks. No background, circle or tile is added. Rebuild with `node scripts/build-claude-badge.js`.
+
+## Antigravity / Atom V2
+
+Google Antigravity and Gemini identify Google products. This community integration is not affiliated with or endorsed by Google.
+
+The `artwork/antigravity-atom` companion library converts the **Atom V2** sprite sheets (19 animations, 696 frames) from [Arnav8452/atom](https://github.com/Arnav8452/atom), commit `c7cec4082f8a5d168f2ed60ecb4cbe38f6fc1ac4`, directory `assets/v2/`, which is released under the MIT license (retained at `artwork/antigravity-atom/source/LICENSE`). Source file SHA-256 hashes are recorded in [provenance.json](artwork/antigravity-atom/source/provenance.json); output GIF frame counts, durations, sizes, and hashes are in [manifest.json](artwork/antigravity-atom/atom/manifest.json).
+
+The small transparent Antigravity badge uses `antigravity-color.svg` from [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/antigravity-color.svg), released under the MIT license (retained at `artwork/branding/LOBE-ICONS-LICENSE`), rendered onto a 256×256 transparent PNG with outer padding. Rebuild with `node scripts/build-antigravity-badge.js`.

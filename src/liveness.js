@@ -26,6 +26,17 @@ export function runningSurfaces(executables, provider = "codex") {
       else surfaces.add("CLI");
       continue;
     }
+    if (provider === "antigravity") {
+      if (["agy", "agy.exe"].includes(name)) surfaces.add("CLI");
+      else if (
+        ["antigravity", "antigravity.exe"].includes(name) ||
+        /antigravity\.app\//.test(normalized) ||
+        (["language_server", "language_server.exe"].includes(name) &&
+          /\/antigravity\//.test(normalized))
+      )
+        surfaces.add("Desktop");
+      continue;
+    }
     if (!["codex", "codex.exe", "chatgpt", "chatgpt.exe"].includes(name))
       continue;
     if (/extensions\/openai\.chatgpt[^/]*\//.test(normalized))
@@ -66,7 +77,9 @@ export class ProcessProbe {
             "-Command",
             this.provider === "claude"
               ? "Get-CimInstance Win32_Process -Filter \"Name='claude.exe' OR Name='node.exe'\" | Select-Object -ExpandProperty ExecutablePath | ConvertTo-Json -Compress"
-              : "Get-CimInstance Win32_Process -Filter \"Name='codex.exe' OR Name='ChatGPT.exe'\" | Select-Object -ExpandProperty ExecutablePath | ConvertTo-Json -Compress",
+              : this.provider === "antigravity"
+                ? "Get-CimInstance Win32_Process -Filter \"Name='Antigravity.exe' OR Name='agy.exe'\" | Select-Object -ExpandProperty ExecutablePath | ConvertTo-Json -Compress"
+                : "Get-CimInstance Win32_Process -Filter \"Name='codex.exe' OR Name='ChatGPT.exe'\" | Select-Object -ExpandProperty ExecutablePath | ConvertTo-Json -Compress",
           ],
           {
             windowsHide: true,

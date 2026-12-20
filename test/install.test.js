@@ -103,3 +103,14 @@ test("Claude home is persisted absolutely for login startup", () => {
     ["--claude-home", path.join(cwd, "claude-env")],
   );
 });
+test("Antigravity home is persisted absolutely for login startup", () => {
+  const cwd = path.resolve("fixture");
+  assert.deepEqual(
+    persistentArgs(["--antigravity-home", "agy-data"], {}, cwd),
+    ["--antigravity-home", path.join(cwd, "agy-data")],
+  );
+  assert.deepEqual(persistentArgs([], { ANTIGRAVITY_HOME: "agy-env" }, cwd), [
+    "--antigravity-home",
+    path.join(cwd, "agy-env"),
+  ]);
+});

@@ -138,3 +138,20 @@ test("probe caches results and treats inspection errors as unknown, not closed",
   };
   assert.equal(await probe.read(5000), null);
 });
+test("Antigravity executable paths distinguish Desktop and CLI without matching unrelated language servers", () => {
+  assert.deepEqual(
+    runningSurfaces(
+      [
+        "C:\\Users\\Test\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+        "/Applications/Antigravity.app/Contents/MacOS/Antigravity",
+        "C:\\Users\\Test\\AppData\\Local\\Programs\\antigravity\\resources\\bin\\language_server.exe",
+        "C:\\Users\\Test\\.local\\bin\\agy.exe",
+        "/usr/local/bin/agy",
+        "/usr/bin/language_server",
+        "/usr/bin/code",
+      ],
+      "antigravity",
+    ),
+    ["Desktop", "CLI"],
+  );
+});

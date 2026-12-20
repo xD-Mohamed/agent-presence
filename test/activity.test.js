@@ -167,3 +167,54 @@ test("Claude payload uses its own identity and a Claude badge; text-only hides b
     undefined,
   );
 });
+test("Antigravity payload formats Gemini models, uses Atom badge, and hides internal paths", () => {
+  assert.equal(
+    projectName(
+      "C:\\Users\\Alice\\.gemini\\antigravity\\worktrees\\abc\\swarm-1",
+    ),
+    null,
+  );
+  assert.equal(projectName("/home/alice/.gemini/antigravity/brain/abc"), null);
+  assert.equal(
+    projectName("/home/alice/.gemini/antigravity/scratch/tmp"),
+    null,
+  );
+  const out = activity(
+    {
+      provider: "antigravity",
+      state: "editing",
+      model: "gemini-4-neon",
+      effort: "high",
+      surface: "Desktop",
+    },
+    "https://example.com/atom/typing.gif",
+  );
+  assert.equal(out.name, "Antigravity");
+  assert.equal(out.details, "Editing code · Gemini 4 Neon · High");
+  assert.equal(out.assets.large_text, "Antigravity Desktop");
+  assert.equal(out.assets.small_text, "Antigravity");
+  assert.match(
+    out.assets.small_image,
+    /^https:\/\/raw\.githubusercontent\.com\/xD-Mohamed\/agent-presence\/[0-9a-f]{40}\/artwork\/branding\/antigravity-mark-transparent\.png$/,
+  );
+  assert.equal(
+    activity({
+      provider: "antigravity",
+      state: "thinking",
+      model: "gemini-2.5-pro",
+    }).details,
+    "Thinking · Gemini 2.5 Pro",
+  );
+  assert.equal(
+    activity({
+      provider: "antigravity",
+      state: "thinking",
+      model: "gemini-3-flash-lite",
+    }).details,
+    "Thinking · Gemini 3 Flash Lite",
+  );
+  assert.equal(
+    activity({ provider: "antigravity", state: "thinking" }).assets,
+    undefined,
+  );
+});

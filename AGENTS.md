@@ -36,3 +36,10 @@ Node ESM CLI; Node >=22.18 for read-only node:sqlite. Runtime has no network cal
 - Staging is under LocalAppData/AgentPresence/InstallCache with a GUID leaf. Recursive cleanup must verify the absolute root and leaf. A per-user OS mutex prevents overlapping bootstrap/control operations.
 - `test/bootstrap.test.js` runs safe mocked-network PowerShell 5.1 checks. `scripts/test-bootstrap-install.ps1` is CI-only: no Node/npm/Git in PATH, private runtime, saved-option upgrade, stop/start/uninstall. Never run it on the active publisher host.
 - CLI help/install lazy-load SQLite, avoiding irrelevant experimental warnings during installation.
+
+## Google Antigravity and Atom V2 (0.6.0)
+
+- `antigravity.js` reads `~/.gemini/antigravity` (`ANTIGRAVITY_HOME` / `--antigravity-home`): read-only `conversation_summaries.db` (never select `title`, `preview`, `raw_summary`, or FTS tables; top-level `nesting_depth = 0`, empty `parent_conversation_id`, `killed = 0`) paired with bounded `Tail(AntigravityState)` on `brain/<id>/.system_generated/logs/transcript.jsonl`. Falls back to scanning recent `brain/*` transcripts if the DB is absent/drifted. Never retain prompt, thinking, tool args or output text.
+- Internal Antigravity paths (`.gemini/antigravity/brain`, `scratch`, `worktrees`) are treated as private and omitted by `projectName()`.
+- `src/atom.js` maps public states to 19 complete Atom V2 GIFs (696 frames, uniform nearest-neighbor 256×256 transparent canvas, 30s variant rotation). Source: `Arnav8452/atom` pinned to `c7cec4082f8a5d168f2ed60ecb4cbe38f6fc1ac4` (MIT). Badge: `lobehub/lobe-icons` `antigravity-color.svg` (MIT). Artwork is pinned to immutable commit `6704a87704f0a134e7db9ce73008407d20b0b8c9`.
+- `cli.js` lazy-loads `src/antigravity.js` beside `src/source.js` so `--help` and `install` never load `node:sqlite`. `liveness.js` probes `Antigravity.exe` and `agy.exe` executable paths only (plus `/antigravity/`-scoped `language_server` on POSIX/tests).

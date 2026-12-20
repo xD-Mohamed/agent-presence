@@ -195,6 +195,7 @@ export function persistentArgs(args, env = process.env, cwd = process.cwd()) {
   for (const [flag, value] of [
     ["--codex-home", env.CODEX_HOME],
     ["--claude-home", env.CLAUDE_CONFIG_DIR],
+    ["--antigravity-home", env.ANTIGRAVITY_HOME],
   ]) {
     const index = saved.indexOf(flag);
     if (index >= 0) {

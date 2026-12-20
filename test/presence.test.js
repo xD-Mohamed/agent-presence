@@ -31,3 +31,15 @@ test("a real project preempts a projectless task and active work preempts Idle",
     chat,
   );
 });
+test("selection keeps sticky oldest active real project across Codex, Claude and Antigravity", () => {
+  const select = new PresenceSelection();
+  const agy = work("antigravity", "conv-1", 1),
+    codex = work("codex", "conv-1", 2),
+    claude = work("claude", "conv-1", 3);
+  assert.equal(select.select([claude, codex, agy]), agy);
+  assert.equal(select.select([work("claude", "earlier", 0), agy]), agy);
+  assert.equal(
+    select.select([{ ...agy, active: false }, codex, claude]),
+    codex,
+  );
+});
